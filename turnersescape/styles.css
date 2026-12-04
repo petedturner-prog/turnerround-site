@@ -397,3 +397,8 @@ section.direct-cta{background:var(--navy);color:var(--cream);text-align:center;p
 .avail-updated{font-size:.75rem;color:var(--muted);margin-top:.2rem}
 .avail.unavailable .avail-grid,.avail.unavailable .avail-legend,.avail.unavailable .avail-head{display:none}
 @media(min-width:700px){.avail{max-width:30rem}.avail-grid .day{aspect-ratio:auto;height:2.6rem}}
+
+/* WhatsApp button */
+.btn-whatsapp{background:#25D366;color:#fff;display:inline-flex;align-items:center;gap:.45rem}
+.btn-whatsapp:hover{color:#fff;filter:brightness(1.06)}
+.wa-line{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.2rem 0 1.1rem;font-weight:600}
