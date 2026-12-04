@@ -85,8 +85,13 @@ def main():
             except ValueError:
                 old = None
     if old and old.get("booked") == booked:
-        print(f"No change ({len(booked)} ranges)")
-        return
+        try:
+            age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(old["updated"])
+        except (KeyError, ValueError, TypeError):
+            age = dt.timedelta(days=1)
+        if age < dt.timedelta(hours=6):
+            print(f"No change ({len(booked)} ranges)")
+            return
     data = {"updated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(), "booked": booked}
     with open(path, "w") as fh:
         json.dump(data, fh, indent=1)
