@@ -53,40 +53,52 @@ a:hover{color:var(--navy)}
 }
 .nav-links a.book-link:hover{color:#fff;filter:brightness(1.05)}
 
-/* Photo strip — matches the Turnerround.uk top banner */
-.photo-strip{
-  display:flex;
-  overflow-x:auto;
-  scroll-snap-type:x mandatory;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-  gap:2px;
+/* Slim auto-scrolling photo ribbon under the nav */
+.photo-ribbon{
+  overflow:hidden;
+  height:124px;
   background:var(--gold);
   padding-bottom:2px;
-  height:160px;
 }
-.photo-strip::-webkit-scrollbar{display:none}
-.photo-strip img{
-  flex:0 0 48%;
-  width:48%;
-  height:100%;
-  object-fit:cover;
+.photo-ribbon-track{
+  display:flex;
+  width:max-content;
+  animation:ribbon-scroll 45s linear infinite;
+}
+.photo-ribbon:hover .photo-ribbon-track,
+.photo-ribbon:focus-within .photo-ribbon-track,
+.photo-ribbon.is-paused .photo-ribbon-track{
+  animation-play-state:paused;
+}
+.photo-ribbon-set{display:flex;gap:2px}
+.photo-ribbon-set img{
   display:block;
-  min-width:0;
-  scroll-snap-align:start;
+  height:122px;
+  width:168px;
+  object-fit:cover;
+  flex:0 0 auto;
+}
+@keyframes ribbon-scroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .photo-ribbon-track{animation:none}
+  .photo-ribbon{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .photo-ribbon::-webkit-scrollbar{display:none}
 }
 
-/* Hero beneath the strip, on navy, like the main site */
+/* Hero beneath the slim ribbon, on navy */
 .hero{
   color:var(--cream);
   background:var(--navy);
   text-align:center;
-  padding:2.2rem 0 2.6rem;
+  padding:1.25rem 0 1.6rem;
 }
 .hero-inner{width:100%}
 .hero h1{
   font-family:Georgia,serif;
-  font-size:clamp(2.1rem,7vw,3.4rem);
+  font-size:clamp(1.85rem,7vw,3.2rem);
   line-height:1.1;font-weight:700;margin-bottom:.45rem;
 }
 .hero .tagline{
@@ -171,18 +183,37 @@ p+p{margin-top:.8rem}
 .amen li{margin:.15rem 0}
 .note{font-size:.9rem;color:var(--muted);margin-top:1rem}
 
-/* Gallery */
+/* Gallery — compact thumbnail grid, lightbox still used */
 .gallery{
-  display:grid;gap:.45rem;
-  grid-template-columns:1fr 1fr;
+  display:grid;gap:3px;
+  grid-template-columns:repeat(4,1fr);
 }
-@media(min-width:700px){.gallery{grid-template-columns:repeat(4,1fr);gap:.55rem}}
+@media(min-width:700px){.gallery{grid-template-columns:repeat(8,1fr);gap:4px}}
 .gallery a{
-  display:block;border-radius:10px;overflow:hidden;
+  display:block;border-radius:6px;overflow:hidden;
   aspect-ratio:4/3;background:#ddd;position:relative;
 }
 .gallery a:focus{outline:3px solid var(--gold);outline-offset:2px}
 .gallery img{width:100%;height:100%;object-fit:cover}
+
+/* Room-by-room photos in About */
+.room-list{display:flex;flex-direction:column;gap:1rem;margin-top:.4rem}
+.room-row{
+  display:grid;gap:.8rem;align-items:center;
+  background:var(--white);border-radius:var(--radius);
+  padding:.7rem .75rem;box-shadow:0 2px 10px rgba(31,42,68,.06);
+}
+.room-row .room-copy h3{margin:0 0 .25rem}
+.room-row .room-copy p{font-size:.95rem;color:var(--muted)}
+.room-row .room-photo{margin:0;border-radius:10px;overflow:hidden;max-width:16rem}
+.room-row .room-photo img{width:100%;height:100%;max-height:11rem;object-fit:cover;display:block;aspect-ratio:4/3}
+@media(min-width:700px){
+  .room-row{grid-template-columns:1fr 15rem;padding:.85rem 1rem}
+  .room-row:nth-child(even){grid-template-columns:15rem 1fr}
+  .room-row:nth-child(even) .room-photo{order:-1}
+  .room-row .room-photo{max-width:none}
+}
+.room-row.text-only{grid-template-columns:1fr}
 
 /* Lightbox */
 .lightbox{
@@ -269,16 +300,10 @@ footer .logo-row{display:flex;justify-content:center;margin-bottom:.6rem}
 footer .logo-row img{width:92px;height:auto}
 
 @media(min-width:700px){
-  .photo-strip{
-    display:grid;
-    grid-template-columns:repeat(5,minmax(0,1fr));
-    grid-template-rows:minmax(0,1fr);
-    overflow:hidden;
-    height:220px;
-    gap:3px;
-    padding-bottom:3px;
-  }
-  .photo-strip img{flex:none;width:100%;height:100%}
+  .photo-ribbon{height:168px;padding-bottom:3px}
+  .photo-ribbon-set{gap:3px}
+  .photo-ribbon-set img{height:165px;width:220px}
+  .hero{padding:2rem 0 2.4rem}
 }
 
 /* Directions page */
