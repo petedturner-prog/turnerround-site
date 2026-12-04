@@ -356,3 +356,20 @@ footer .logo-row img{width:92px;height:auto}
 @keyframes sticker-wiggle{0%,90%,100%{transform:rotate(-12deg)}94%{transform:rotate(-6deg) scale(1.05)}97%{transform:rotate(-14deg)}}
 @media(prefers-reduced-motion:reduce){.sticker{animation:none}}
 @media(min-width:700px){.sticker{width:120px;height:120px;font-size:1rem;top:-60px;right:6%}}
+
+/* Direct-booking push */
+.btn-lg{font-size:1.05rem;padding:1rem 1.7rem}
+.why-direct{list-style:none;padding:0;margin:0 auto 1.1rem;max-width:30rem;font-size:.92rem;text-align:left;display:inline-block}
+.why-direct li{padding-left:1.4rem;position:relative;margin:.2rem 0}
+.why-direct li::before{content:"✓";position:absolute;left:0;color:var(--gold-2);font-weight:800}
+section.direct-cta{background:var(--navy);color:var(--cream);text-align:center;padding:1.6rem 0}
+.direct-cta p{margin-bottom:.8rem}
+.direct-cta strong{color:var(--gold-2)}
+.sticky-direct{display:none}
+@media(max-width:699px){
+  .sticky-direct{display:block;position:fixed;left:.6rem;right:.6rem;bottom:.6rem;z-index:15;
+    background:var(--gold);color:#fff;text-align:center;font-weight:800;text-decoration:none;
+    padding:.75rem 1rem;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:opacity .2s,transform .2s}
+  .sticky-direct.is-hidden{opacity:0;transform:translateY(130%);pointer-events:none}
+  body{padding-bottom:4.2rem}
+}
