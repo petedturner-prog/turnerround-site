@@ -19,14 +19,14 @@
 <meta name="twitter:title" content="Turners Escape | Holiday home in Dinnington, Sheffield">
 <meta name="twitter:description" content="A homely detached house for up to 6 guests in Dinnington, Sheffield. Private fenced garden, free parking and fibre wifi.">
 <meta name="twitter:image" content="https://www.turnerround.uk/turnersescape/img/02.jpg">
-<link rel="stylesheet" href="styles.css?v=20261204-2235">
+<link rel="stylesheet" href="styles.css?v=20261204-2245">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="brand" href="#top">
     <span class="mark"><img src="img/turnerround-mark.png" width="28" height="25" alt=""></span>
-    <img class="wordmark" src="img/turners-escape-wordmark.svg?v=20261204-2235" width="169" height="36" alt="Turners Escape">
+    <img class="wordmark" src="img/turners-escape-wordmark.svg?v=20261204-2245" width="169" height="36" alt="Turners Escape">
   </a>
   <nav class="nav-links" aria-label="Page">
     <a href="#about">About</a>
@@ -386,6 +386,21 @@
   <div class="wrap">
     <h2>Book direct</h2>
     <p class="form-intro"><strong>Book direct for a discount.</strong> Booking with us directly saves the booking-site fees, so we can offer you a discounted rate. Send us an enquiry and we’ll get back to you personally to confirm availability, your discounted price and the next steps.</p>
+    <div class="avail" id="avail" aria-label="Availability calendar">
+      <div class="avail-head">
+        <button type="button" class="avail-nav" id="avail-prev" aria-label="Previous month">‹</button>
+        <h3 id="avail-title">Availability</h3>
+        <button type="button" class="avail-nav" id="avail-next" aria-label="Next month">›</button>
+      </div>
+      <div class="avail-grid" id="avail-grid" role="grid"></div>
+      <div class="avail-legend">
+        <span><i class="lg free"></i>Available</span>
+        <span><i class="lg booked"></i>Booked</span>
+        <span><i class="lg sel"></i>Your dates</span>
+      </div>
+      <p class="avail-hint" id="avail-hint">Tap your check-in date, then your check-out date, to fill in the form.</p>
+      <p class="avail-updated" id="avail-updated"></p>
+    </div>
     <form class="enquiry" id="enquiry-form" action="mailto:turnerroundltd@gmail.com" method="post" enctype="text/plain" novalidate>
       <input type="hidden" name="subject" value="Turners Escape direct booking enquiry">
       <div class="hp" aria-hidden="true">
@@ -460,6 +475,6 @@
   <p></p>
   <button type="button" class="lb-next" aria-label="Next photo">›</button>
 </div>
-<script src="script.js?v=20261204-2235"></script>
+<script src="script.js?v=20261204-2245"></script>
 </body>
 </html>

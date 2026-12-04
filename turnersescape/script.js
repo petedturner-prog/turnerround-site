@@ -189,4 +189,96 @@
     }, { threshold: 0 });
     targets.forEach(function (t) { io.observe(t); });
   }
+
+  var av = document.getElementById("avail");
+  if (av) {
+    var grid = document.getElementById("avail-grid");
+    var title = document.getElementById("avail-title");
+    var prevB = document.getElementById("avail-prev");
+    var nextB = document.getElementById("avail-next");
+    var hint = document.getElementById("avail-hint");
+    var upd = document.getElementById("avail-updated");
+    var booked = {};
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+    var now = new Date(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var first = new Date(today.getFullYear(), today.getMonth(), 1);
+    var last = new Date(today.getFullYear(), today.getMonth() + 12, 1);
+    var view = new Date(first);
+    var checkIn = null, checkOut = null;
+    var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+    function isBooked(d) { return !!booked[iso(d)]; }
+    function rangeFree(a, b) { for (var d = new Date(a); d < b; d.setDate(d.getDate() + 1)) { if (isBooked(d)) return false; } return true; }
+    function setField(id, v) { var el = document.getElementById(id); if (el) { el.value = v; el.dispatchEvent(new Event("change")); } }
+
+    function render() {
+      grid.innerHTML = "";
+      title.textContent = months[view.getMonth()] + " " + view.getFullYear();
+      prevB.disabled = view <= first;
+      nextB.disabled = new Date(view.getFullYear(), view.getMonth() + 1, 1) >= last;
+      ["Mo","Tu","We","Th","Fr","Sa","Su"].forEach(function (n) { var s = document.createElement("div"); s.className = "dow"; s.textContent = n; grid.appendChild(s); });
+      var offset = (view.getDay() + 6) % 7;
+      for (var i = 0; i < offset; i++) { var e = document.createElement("span"); e.className = "day empty"; grid.appendChild(e); }
+      var days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      for (var n = 1; n <= days; n++) {
+        var d = new Date(view.getFullYear(), view.getMonth(), n);
+        var b = document.createElement("button"); b.type = "button"; b.className = "day"; b.textContent = n;
+        b.dataset.date = iso(d);
+        var label = d.toDateString();
+        if (d < today) { b.classList.add("past"); b.disabled = true; label += ", past"; }
+        else if (isBooked(d)) {
+          b.classList.add("booked"); label += ", booked";
+          // a booked night can still be a check-out day for a stay that ends that morning
+          if (checkIn && !checkOut && d > checkIn && rangeFree(checkIn, d)) { b.classList.add("checkout-ok"); }
+          else { b.disabled = true; }
+        } else { label += ", available"; }
+        if (checkIn && iso(d) === iso(checkIn)) b.classList.add("sel");
+        if (checkOut && iso(d) === iso(checkOut)) b.classList.add("sel");
+        if (checkIn && checkOut && d > checkIn && d < checkOut) b.classList.add("in-range");
+        b.setAttribute("aria-label", label);
+        grid.appendChild(b);
+      }
+    }
+
+    grid.addEventListener("click", function (e) {
+      var b = e.target.closest("button.day"); if (!b || b.disabled) return;
+      var p = b.dataset.date.split("-"); var d = new Date(+p[0], +p[1] - 1, +p[2]);
+      if (!checkIn || checkOut || d <= checkIn) {
+        if (isBooked(d)) return;
+        checkIn = d; checkOut = null;
+        setField("arrival", iso(d)); setField("departure", "");
+        hint.textContent = "Now tap your check-out date.";
+      } else if (rangeFree(checkIn, d)) {
+        checkOut = d;
+        setField("departure", iso(d));
+        var nights = Math.round((checkOut - checkIn) / 86400000);
+        hint.textContent = nights + (nights === 1 ? " night" : " nights") + " selected and added to the form below. Tap a date to start again.";
+      } else {
+        hint.textContent = "Those dates include booked nights. Please choose a check-out date before the next booking.";
+        return;
+      }
+      render();
+    });
+    prevB.addEventListener("click", function () { view.setMonth(view.getMonth() - 1); render(); });
+    nextB.addEventListener("click", function () { view.setMonth(view.getMonth() + 1); render(); });
+
+    fetch("availability.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        (data.booked || []).forEach(function (r) {
+          var s = r.start.split("-"), e = r.end.split("-");
+          for (var d = new Date(+s[0], +s[1] - 1, +s[2]), end = new Date(+e[0], +e[1] - 1, +e[2]); d < end; d.setDate(d.getDate() + 1)) booked[iso(d)] = true;
+        });
+        if (data.updated) {
+          var u = new Date(data.updated);
+          upd.textContent = "Updated " + u.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }) + " (UK time). Dates are confirmed when we reply.";
+        }
+        render();
+      })
+      .catch(function () {
+        av.classList.add("unavailable");
+        hint.textContent = "The availability calendar isn’t available right now. Send us your dates and we’ll confirm them personally.";
+      });
+  }
 })();

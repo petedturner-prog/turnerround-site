@@ -373,3 +373,27 @@ section.direct-cta{background:var(--navy);color:var(--cream);text-align:center;p
   .sticky-direct.is-hidden{opacity:0;transform:translateY(130%);pointer-events:none}
   body{padding-bottom:4.2rem}
 }
+
+/* Availability calendar */
+.avail{background:var(--white);border-radius:18px;box-shadow:var(--shadow);padding:1rem .8rem 1.1rem;max-width:40rem;margin:0 0 1.2rem}
+.avail-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.avail-head h3{margin:0;font-size:1.1rem}
+.avail-nav{background:var(--navy);color:var(--cream);border:0;border-radius:50%;width:2.3rem;height:2.3rem;font-size:1.3rem;cursor:pointer;line-height:1}
+.avail-nav[disabled]{opacity:.3;cursor:default}
+.avail-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.avail-grid .dow{font-size:.72rem;font-weight:700;color:var(--muted);text-align:center;padding:.2rem 0}
+.avail-grid .day{aspect-ratio:1/1;border:0;border-radius:8px;font:inherit;font-size:.9rem;background:#eef6ee;color:var(--ink);cursor:pointer;padding:0}
+.avail-grid .day.empty{background:none;cursor:default}
+.avail-grid .day.past{background:none;color:#b8b8b8;cursor:default}
+.avail-grid .day.booked{background:#e4e1da;color:#9a958b;text-decoration:line-through;cursor:not-allowed}
+.avail-grid .day.checkout-ok{cursor:pointer}
+.avail-grid .day.sel,.avail-grid .day.in-range{background:var(--gold);color:#fff}
+.avail-grid .day.in-range{background:var(--gold-2);color:var(--navy)}
+.avail-grid .day:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.avail-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.8rem;color:var(--muted);margin-top:.7rem}
+.avail-legend .lg{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;vertical-align:-2px;margin-right:.3rem}
+.lg.free{background:#eef6ee;border:1px solid #cfe3cf}.lg.booked{background:#e4e1da}.lg.sel{background:var(--gold)}
+.avail-hint{font-size:.85rem;margin-top:.5rem}
+.avail-updated{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+.avail.unavailable .avail-grid,.avail.unavailable .avail-legend,.avail.unavailable .avail-head{display:none}
+@media(min-width:700px){.avail{max-width:30rem}.avail-grid .day{aspect-ratio:auto;height:2.6rem}}
