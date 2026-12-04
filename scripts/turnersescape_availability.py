@@ -89,7 +89,7 @@ def main():
             age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(old["updated"])
         except (KeyError, ValueError, TypeError):
             age = dt.timedelta(days=1)
-        if age < dt.timedelta(hours=6):
+        if age < dt.timedelta(hours=6) and not os.environ.get("FORCE"):
             print(f"No change ({len(booked)} ranges)")
             return
     data = {"updated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(), "booked": booked}

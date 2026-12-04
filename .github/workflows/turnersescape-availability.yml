@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Refresh the updated time even if bookings are unchanged'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,6 +29,7 @@ jobs:
       - name: Build availability.json
         env:
           AIRBNB_ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
+          FORCE: ${{ inputs.force && '1' || '' }}
         run: python3 scripts/turnersescape_availability.py
       - name: Commit if changed
         id: commit
