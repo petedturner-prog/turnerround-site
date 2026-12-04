@@ -145,4 +145,36 @@
         });
     });
   }
+  var copyBtn = document.getElementById("copy-address");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var el = document.getElementById("property-address");
+      var text = el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+      var note = document.getElementById("copy-status");
+      function ok() {
+        if (note) {
+          note.textContent = "Address copied.";
+          note.classList.add("show");
+        }
+        copyBtn.textContent = "Address copied";
+        setTimeout(function () { copyBtn.textContent = "Copy address"; }, 2000);
+      }
+      function fail() {
+        if (note) {
+          note.textContent = "Copy wasn’t available. The address is selected so you can copy it yourself.";
+          note.classList.add("show");
+        }
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok).catch(fail);
+      } else {
+        fail();
+      }
+    });
+  }
 })();
