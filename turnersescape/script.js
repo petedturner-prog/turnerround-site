@@ -178,17 +178,4 @@
     });
   }
 
-  var ribbons = document.querySelectorAll(".photo-ribbon");
-  ribbons.forEach(function (ribbon) {
-    function pause() { ribbon.classList.add("is-paused"); }
-    function resume() { ribbon.classList.remove("is-paused"); }
-    ribbon.addEventListener("touchstart", pause, { passive: true });
-    ribbon.addEventListener("pointerdown", function (e) {
-      if (e.pointerType === "touch" || e.pointerType === "pen") pause();
-    });
-    ribbon.addEventListener("touchend", resume);
-    ribbon.addEventListener("touchcancel", resume);
-    ribbon.addEventListener("pointerup", resume);
-    ribbon.addEventListener("pointercancel", resume);
-  });
 })();

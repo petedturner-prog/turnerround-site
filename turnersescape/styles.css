@@ -53,52 +53,40 @@ a:hover{color:var(--navy)}
 }
 .nav-links a.book-link:hover{color:#fff;filter:brightness(1.05)}
 
-/* Slim auto-scrolling photo ribbon under the nav */
-.photo-ribbon{
-  overflow:hidden;
-  height:124px;
+/* Photo strip — matches the Turnerround.uk top banner */
+.photo-strip{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  gap:2px;
   background:var(--gold);
   padding-bottom:2px;
+  height:160px;
 }
-.photo-ribbon-track{
-  display:flex;
-  width:max-content;
-  animation:ribbon-scroll 45s linear infinite;
-}
-.photo-ribbon:hover .photo-ribbon-track,
-.photo-ribbon:focus-within .photo-ribbon-track,
-.photo-ribbon.is-paused .photo-ribbon-track{
-  animation-play-state:paused;
-}
-.photo-ribbon-set{display:flex;gap:2px}
-.photo-ribbon-set img{
-  display:block;
-  height:122px;
-  width:168px;
+.photo-strip::-webkit-scrollbar{display:none}
+.photo-strip img{
+  flex:0 0 48%;
+  width:48%;
+  height:100%;
   object-fit:cover;
-  flex:0 0 auto;
-}
-@keyframes ribbon-scroll{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
-}
-@media(prefers-reduced-motion:reduce){
-  .photo-ribbon-track{animation:none}
-  .photo-ribbon{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .photo-ribbon::-webkit-scrollbar{display:none}
+  display:block;
+  min-width:0;
+  scroll-snap-align:start;
 }
 
-/* Hero beneath the slim ribbon, on navy */
+/* Hero beneath the strip, on navy, like the main site */
 .hero{
   color:var(--cream);
   background:var(--navy);
   text-align:center;
-  padding:1.25rem 0 1.6rem;
+  padding:2.2rem 0 2.6rem;
 }
 .hero-inner{width:100%}
 .hero h1{
   font-family:Georgia,serif;
-  font-size:clamp(1.85rem,7vw,3.2rem);
+  font-size:clamp(2.1rem,7vw,3.4rem);
   line-height:1.1;font-weight:700;margin-bottom:.45rem;
 }
 .hero .tagline{
@@ -300,10 +288,16 @@ footer .logo-row{display:flex;justify-content:center;margin-bottom:.6rem}
 footer .logo-row img{width:92px;height:auto}
 
 @media(min-width:700px){
-  .photo-ribbon{height:168px;padding-bottom:3px}
-  .photo-ribbon-set{gap:3px}
-  .photo-ribbon-set img{height:165px;width:220px}
-  .hero{padding:2rem 0 2.4rem}
+  .photo-strip{
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    grid-template-rows:minmax(0,1fr);
+    overflow:hidden;
+    height:220px;
+    gap:3px;
+    padding-bottom:3px;
+  }
+  .photo-strip img{flex:none;width:100%;height:100%}
 }
 
 /* Directions page */
